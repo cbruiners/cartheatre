@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Background Page</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; /* Prevent body scroll, handle content scroll internally */
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        #background-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.5s ease-in-out; /* Smooth transition for background image */
+        }
+
+        #overlay-content {
+            position: relative;
+            z-index: 10; /* Ensure overlay content is above background */
+            width: 100%;
+            height: 100%;
+            display: flex; /* For layout of nav and main content */
+        }
+
+        #left-nav {
+            width: 300px; /* Adjust width as needed */
+            background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black */
+            padding: 20px 0;
+            overflow-y: auto; /* Enable scrolling for the navigation */
+            box-sizing: border-box;
+            height: 100%; /* Take full height */
+        }
+
+        #left-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #left-nav li {
+            display: flex; /* Use flexbox for logo and text alignment */
+            align-items: center; /* Vertically center logo and text */
+            padding: 10px 20px; /* Adjust padding as needed */
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        #left-nav li:last-child {
+            border-bottom: none;
+        }
+
+        #left-nav li:hover,
+        #left-nav li.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .menu-item-logo {
+            width: 40px; /* Adjust logo width as needed */
+            height: 40px; /* Adjust logo height as needed */
+            margin-right: 15px; /* Space between logo and text */
+            background-color: #555; /* Placeholder for logo background */
+            border-radius: 50%; /* Make it circular */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .menu-item-text {
+            flex-grow: 1; /* Allow text to take remaining space */
+        }
+
+        #main-content {
+            flex-grow: 1; /* Take up remaining space */
+            position: relative; /* For positioning the button */
+        }
+
+        #action-button {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 30px;
+            background-color: #007bff; /* Example button color */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            display: none; /* Hidden by default, shown when a nav item is clicked */
+            transition: opacity 0.3s ease;
+            z-index: 20; /* Ensure button is above other content */
+        }
+    </style>
+</head>
+<body>
+    <div id="background-container" style="background-image: url('https://via.placeholder.com/1920x1080/000000/FFFFFF?text=Default+Background');"></div>
+
+    <div id="overlay-content">
+        <nav id="left-nav">
+            <ul>
+                <li data-bg="https://images.wallpapersden.com/image/download/the-boys-season-2_bGZsaGuUmZqaraWkpJRmbmdlrWZlbWU.jpg" data-url="https://www.amazon.co.uk/Amazon-Video/b?&node=3010085031">
+                    <div class="menu-item-logo">A</div>
+                    <div class="menu-item-text">Amazon Prime</div>
+                </li>
+                <li data-bg="https://cdn.wallpapersafari.com/44/94/zZvlng.jpg" data-url="https://app.plex.tv/desktop/">
+                    <div class="menu-item-logo">B</div>
+                    <div class="menu-item-text">Plex</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/3357FF/FFFFFF?text=Item+3+Background" data-url="Apple TV">
+                    <div class="menu-item-logo">C</div>
+                    <div class="menu-item-text">Apple TV</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/FFFF33/000000?text=Item+4+Background" data-url="Paramount +">
+                    <div class="menu-item-logo">D</div>
+                    <div class="menu-item-text">Paramount</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/FF33FF/FFFFFF?text=Item+5+Background" data-url="iPlayer">
+                    <div class="menu-item-logo">E</div>
+                    <div class="menu-item-text">iPlayer</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/33FFFF/000000?text=Item+6+Background" data-url="ITV">
+                    <div class="menu-item-logo">F</div>
+                    <div class="menu-item-text">ITV</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/FF8800/FFFFFF?text=Item+7+Background" data-url="Channel 4">
+                    <div class="menu-item-logo">G</div>
+                    <div class="menu-item-text">Channel 4</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/00FF88/000000?text=Item+8+Background" data-url="Channel 5">
+                    <div class="menu-item-logo">H</div>
+                    <div class="menu-item-text">Channel 5</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/FF0088/000000?text=Item+10+Background" data-url="Disovery">
+                    <div class="menu-item-logo">J</div>
+                    <div class="menu-item-text">Discovery</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/88FF00/FFFFFF?text=Item+11+Background" data-url="DZAN">
+                    <div class="menu-item-logo">K</div>
+                    <div class="menu-item-text">DZAN</div>
+                </li>
+                <li data-bg="https://via.placeholder.com/1920x1080/0088FF/000000?text=Item+12+Background" data-url="Waze">
+                    <div class="menu-item-logo">L</div>
+                    <div class="menu-item-text">Waze</div>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="main-content">
+            <!-- The action button will be placed here -->
+            <a id="action-button" href="#" target="_blank">View Channel</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('#left-nav li');
+            const backgroundContainer = document.getElementById('background-container');
+            const actionButton = document.getElementById('action-button');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // Remove 'active' class from all items
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    // Add 'active' class to the clicked item
+                    this.classList.add('active');
+
+                    // Change background image
+                    const newBg = this.getAttribute('data-bg');
+                    backgroundContainer.style.backgroundImage = `url('${newBg}')`;
+
+                    // Show and update the action button
+                    const newUrl = 'https://www.youtube.com/redirect?q=' + this.getAttribute('data-url');
+                    actionButton.href = newUrl;
+                    actionButton.style.display = 'block'; // Make button visible
+                });
+            });
+
+            // Optional: Set a default active item and background on load
+            // navItems[0].click(); // Uncomment to activate the first item on load
+        });
+    </script>
+</body>
+</html>
